@@ -32,6 +32,7 @@ Exar::Result Exar::DeviceMemory::clearMemory()
 	auto lSuccess = VirtualFree(static_cast<void*>(mMemoryInfo.vram), 0, MEM_RELEASE);
 	if (!lSuccess) return Result::ERROR_MEMORY_CLEANUP;
 
+	mMemoryInfo.vram = EXAR_NULL_HANDLE;
 	return Result::SUCCESS;
 }
 
