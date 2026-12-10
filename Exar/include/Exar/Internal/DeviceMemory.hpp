@@ -14,6 +14,9 @@ namespace Exar
 		explicit DeviceMemory(size_t pSize);
 		~DeviceMemory();
 
+		[[nodiscard]] Result createMemory(const V2::DeviceMemoryCreateInfo& pDeviceMemoryCreateInfo);
+		[[nodiscard]] Result clearMemory();
+
 		Result createAreaMemory(const AreaMemoryCreateInfo& pAreaCreateInfo, Memory lVram);
 		Memory clearAreaMemory();
 
@@ -42,6 +45,11 @@ namespace Exar
 		std::unique_ptr<AreaMemory> mImageArea;
 		std::unique_ptr<AreaMemory> mImageViewArea;
 		std::unique_ptr<AreaMemory> mQueueArea;
+
+		struct MemoryInfo {
+			Memory vram = EXAR_NULL_HANDLE;
+			std::array<V2::AreaMemory, static_cast<size_t>(V2::AreaMemoryType::COUNT)> areas; // static_cas<std::to_underlying<E>>(e) en cpp23
+		} mMemoryInfo;
 	};
 }
 

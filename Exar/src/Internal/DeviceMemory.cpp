@@ -12,6 +12,29 @@ Exar::DeviceMemory::~DeviceMemory()
 {
 }
 
+[[nodiscard]] Exar::Result Exar::DeviceMemory::createMemory(const V2::DeviceMemoryCreateInfo& pDeviceMemoryCreateInfo)
+{
+	if (pDeviceMemoryCreateInfo.areaMemoryInfo == EXAR_NULL_HANDLE) return Result::ERROR_MEMORY_ALLOCATION;
+	if (pDeviceMemoryCreateInfo.size == 0) return Result::ERROR_INVALID_SIZE;
+
+	EXAR_HANDLE lVram = VirtualAlloc(NULL, pDeviceMemoryCreateInfo.size, MEM_RESERVE, PAGE_READWRITE);
+	if (!lVram) return Result::ERROR_MEMORY_CREATION;
+
+	mMemoryInfo.vram = static_cast<Memory>(lVram);
+
+	return Result::SUCCESS;
+}
+
+Exar::Result Exar::DeviceMemory::clearMemory()
+{
+	if (mMemoryInfo.vram == EXAR_NULL_HANDLE) return Result::ERROR_MEMORY_CLEANUP;
+
+	auto lSuccess = VirtualFree(static_cast<void*>(mMemoryInfo.vram), 0, MEM_RELEASE);
+	if (!lSuccess) return Result::ERROR_MEMORY_CLEANUP;
+
+	return Result::SUCCESS;
+}
+
 Exar::Result Exar::DeviceMemory::createAreaMemory(const AreaMemoryCreateInfo& pAreaCreateInfo, Memory lVram)
 {
 	std::cout << "createAreaMemory" << std::endl;
