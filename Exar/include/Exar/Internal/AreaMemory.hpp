@@ -7,6 +7,13 @@
 
 namespace Exar
 {
+	namespace V2 {
+		class AreaMemory
+		{
+
+		};
+	}
+
 	class AreaMemory
 	{
 	public:

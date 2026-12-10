@@ -64,6 +64,7 @@ namespace Exar {
 		ERROR_ALLOCATOR_NULL_POINTER,
 		ERROR_MEMORY_ALLOCATION,
 		ERROR_MEMORY_NULL_HANDLE,
+		ERROR_MEMORY_CREATION,
 
 		ERROR_MEMORY_CLEANUP,
 		ERROR_RESSOURCE_TYPE,
@@ -76,6 +77,23 @@ namespace Exar {
 		B_FALSE = 0,
 		B_TRUE
 	};
+
+	enum class AllocatorType : uint32_t
+	{
+		POOL_ALLOCATOR,
+		LINEAR_ALLOCATOR,
+		BUDDY_ALLOCATOR, // maybe later
+	};
+
+	namespace V2 {
+		enum class AreaMemoryType : uint32_t
+		{
+			HANDLE,
+			STORAGE,
+			TRANSIENT,
+			COUNT
+		};
+	}
 
 	enum class AreaMemoryType : uint32_t
 	{
