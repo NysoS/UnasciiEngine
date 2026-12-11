@@ -76,11 +76,6 @@ Exar::Result Exar::DeviceMemory::createAreaMemory(const AreaMemoryCreateInfo& pA
 	}
 }
 
-Exar::Memory Exar::DeviceMemory::clearAreaMemory()
-{
-	return Memory();
-}
-
 Exar::AreaMemory* Exar::DeviceMemory::getAreaMemory(const AreaMemoryType& pAreaType) const
 {
 	switch (pAreaType)
@@ -104,4 +99,23 @@ Exar::AreaMemory* Exar::DeviceMemory::getAreaMemory(const AreaMemoryType& pAreaT
 	}
 
 	return nullptr;
+}
+
+Exar::Result Exar::DeviceMemory::createHeapMemory(const V2::HeapCreateInfo& pCreateInfo)
+{
+	if (pCreateInfo.size == 0) return Result::ERROR_INVALID_SIZE;
+
+	u32 lAllocatorType = static_cast<u32>(pCreateInfo.allocatorType);
+	
+	u8* lVram = reinterpret_cast<u8*>(mMemoryInfo.vram);
+
+	size_t lAlignOffset = MemoryOperation::alignUp(mMemoryInfo.offset, AlignMemory::ALIGN_8);
+	size_t lSizeWithPadding = (lAlignOffset - mMemoryInfo.offset) + pCreateInfo.size;
+
+	if (lSizeWithPadding > mMemoryInfo.size) return Result::ERROR_OUT_OF_MEMORY;
+
+
+	//mMemoryInfo.heaps[lAllocatorType] = 
+
+	return Result::SUCCESS;
 }
