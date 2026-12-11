@@ -12,21 +12,21 @@ namespace Exar {
 	};
 
 	namespace V2 {
-		struct AreaMemoryCreateInfo {
+		struct HeapCreateInfo {
 			// a voir pour le user mode
-			AreaMemoryType areaType;
 			AllocatorType allocatorType;
-			size_t size;
-			const SubAreaMemoryCreateInfo* subAreaMemory;
+			size_t size = 0;
+			const AreaMemoryCreateInfo* areaMemory;
 		};
 
-		struct SubAreaMemoryCreateInfo {
-			size_t size;
+		struct AreaMemoryCreateInfo {
+			AreaMemoryType areaType;
+			size_t size = 0;
 			size_t slotCount = 0; // only pour les pool allocators
 		};
 
 		struct DeviceMemoryCreateInfo {
-			size_t size;
+			size_t size = 0;
 			const AreaMemoryCreateInfo* areaMemoryInfo;
 		};
 	}

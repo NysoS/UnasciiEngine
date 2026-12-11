@@ -85,15 +85,13 @@ namespace Exar {
 		BUDDY_ALLOCATOR, // maybe later
 	};
 
-	namespace V2 {
-		enum class AreaMemoryType : uint32_t
-		{
-			HANDLE,
-			STORAGE,
-			TRANSIENT,
-			COUNT
-		};
-	}
+	enum class HeapMemoryType : uint32_t
+	{
+		HANDLE,
+		STORAGE,
+		TRANSIENT,
+		COUNT
+	};
 
 	enum class AreaMemoryType : uint32_t
 	{
@@ -108,7 +106,7 @@ namespace Exar {
 		QUEUE
 	};
 
-	enum class MemoryType : uint32_t
+	enum class MemoryType : uint32_t // todo: remove
 	{
 		AREA = 0,
 		BLOC
@@ -146,6 +144,7 @@ namespace Exar {
 
 	enum class AlignMemory : size_t
 	{
+		ALIGN_8 = 8,
 		ALIGN_16 = 16,
 		ALIGN_32 = 32,
 		ALIGN_64 = 64
