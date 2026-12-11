@@ -16,7 +16,8 @@
 #define DECLARE_EXAR_HANDLE(name) typedef class name##_ *name;
 
 namespace Exar {
-	DECLARE_EXAR_HANDLE(Memory);
+	DECLARE_EXAR_HANDLE(Memory); // to remove
+	DECLARE_EXAR_HANDLE(VRam);
 	DECLARE_EXAR_HANDLE(Surface);
 	DECLARE_EXAR_HANDLE(Image);
 	DECLARE_EXAR_HANDLE(ImageView);
