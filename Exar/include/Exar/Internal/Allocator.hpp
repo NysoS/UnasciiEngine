@@ -36,7 +36,6 @@ namespace Exar
 		EXAR_HANDLE findRessource(const FindRessourceInfo& pFindInfo) const noexcept;
 
 	private:
-
 		std::unique_ptr<DeviceMemory> mVram; // Device has a owner ptr
 		size_t mOffset;
 		size_t mMemorySizeRemaining;

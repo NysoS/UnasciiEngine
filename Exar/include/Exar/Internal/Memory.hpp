@@ -2,9 +2,49 @@
 #define EXAR_MEMORY_HPP
 
 #include "Exar/MinimalCore.hpp"
+#include "Exar/Descriptor.hpp"
+
+namespace Exar::Memory
+{
+	struct PoolArea
+	{
+		VRam mRegion;
+		size_t size;
+		size_t maxSize;
+		size_t slotCount;
+		size_t cursor;
+		EXAR_HANDLE freeHead;
+	};
+
+	struct LinearArea
+	{
+		VRam mRegion;
+		size_t size;
+		size_t maxSize;
+		size_t offset;
+	};
+
+	using AnyArea = std::variant<PoolArea, LinearArea>;
+
+	class Heap
+	{
+	public:
+		Heap() = default;
+
+		Result createArea(const V2::AreaMemoryCreateInfo& pCreateInfo);
+		Result clearArea();
+	private:
+
+		VRam mHeap = EXAR_NULL_HANDLE;
+		size_t mSize = 0;
+		size_t mMaxSize = 0;
+		std::vector<AnyArea> mArea{};
+		AllocatorType type;
+	};
+}
 
 namespace Exar::MemoryOperation {
-	inline size_t alignValue(size_t pOffset, AlignMemory pAlign) noexcept {
+	inline size_t alignUp(size_t pOffset, AlignMemory pAlign) noexcept {
 		size_t lAlignValue = (size_t)pAlign;
 		return (pOffset + (lAlignValue - 1)) & ~(lAlignValue - 1);
 	}

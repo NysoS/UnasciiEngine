@@ -11,6 +11,26 @@ namespace Exar {
 		MemoryModeFlags mode = MemoryModeFlagBits::READ | MemoryModeFlagBits::WRITE;
 	};
 
+	namespace V2 {
+		struct HeapCreateInfo {
+			// a voir pour le user mode
+			AllocatorType allocatorType;
+			size_t size = 0;
+			const AreaMemoryCreateInfo* areaMemory;
+		};
+
+		struct AreaMemoryCreateInfo {
+			AreaMemoryType areaType;
+			size_t size = 0;
+			size_t slotCount = 0; // only pour les pool allocators
+		};
+
+		struct DeviceMemoryCreateInfo {
+			size_t size = 0;
+			const AreaMemoryCreateInfo* areaMemoryInfo;
+		};
+	}
+
 	struct AreaMemoryCreateInfo
 	{
 		MemoryModeFlags mode;
