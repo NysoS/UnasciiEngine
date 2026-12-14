@@ -21,7 +21,7 @@ Exar::AreaMemory::~AreaMemory()
 	}
 }
 
-Exar::Result Exar::AreaMemory::createMemory(const AreaMemoryCreateInfo& pAreaCreateInfo, Memory lVram)
+Exar::Result Exar::AreaMemory::createMemory(const AreaMemoryCreateInfo& pAreaCreateInfo, VRam lVram)
 {
 	if (pAreaCreateInfo.pageCount == 0 || !pAreaCreateInfo.pageMemory) return Result::ERROR_INVALID_SIZE;
 
@@ -54,13 +54,13 @@ Exar::Result Exar::AreaMemory::createMemory(const AreaMemoryCreateInfo& pAreaCre
 	return Result::SUCCESS;
 }
 
-Exar::Memory Exar::AreaMemory::getMemory(u32 pOffset)
+Exar::VRam Exar::AreaMemory::getMemory(u32 pOffset)
 {
 	u8* lRessource = reinterpret_cast<u8*>(mHandle);
-	return reinterpret_cast<Exar::Memory>(lRessource + pOffset);
+	return reinterpret_cast<VRam>(lRessource + pOffset);
 }
 
-Exar::Memory Exar::AreaMemory::getMemory(u32 pOffset) const
+Exar::VRam Exar::AreaMemory::getMemory(u32 pOffset) const
 {
 	return mHandle;
 }

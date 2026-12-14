@@ -17,7 +17,7 @@ namespace Exar
 		[[nodiscard]] Result createMemory(const V2::DeviceMemoryCreateInfo& pDeviceMemoryCreateInfo);
 		[[nodiscard]] Result clearMemory();
 
-		Result createAreaMemory(const AreaMemoryCreateInfo& pAreaCreateInfo, Memory lVram);
+		Result createAreaMemory(const AreaMemoryCreateInfo& pAreaCreateInfo, VRam lVram);
 		//Memory clearAreaMemory();
 
 		DeviceMemory(const DeviceMemory&) = delete;
