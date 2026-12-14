@@ -16,13 +16,15 @@ namespace Exar {
 			// a voir pour le user mode
 			AllocatorType allocatorType;
 			size_t size = 0;
+			u32 areaCount = 0;
 			const AreaMemoryCreateInfo* areaMemory;
 		};
 
 		struct AreaMemoryCreateInfo {
 			AreaMemoryType areaType;
 			size_t size = 0;
-			size_t slotCount = 0; // only pour les pool allocators
+			size_t slotCount = 0; // only for pool allocators
+			size_t stride = 0; // only for pool allocator
 		};
 
 		struct DeviceMemoryCreateInfo {
