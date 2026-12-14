@@ -20,7 +20,8 @@ Exar::DeviceMemory::~DeviceMemory()
 	EXAR_HANDLE lVram = VirtualAlloc(NULL, pDeviceMemoryCreateInfo.size, MEM_RESERVE, PAGE_READWRITE);
 	if (!lVram) return Result::ERROR_MEMORY_CREATION;
 
-	mMemoryInfo.vram = static_cast<Memory>(lVram);
+	mMemoryInfo.vram = static_cast<VRam>(lVram);
+	mMemoryInfo.size = pDeviceMemoryCreateInfo.size;
 
 	return Result::SUCCESS;
 }
