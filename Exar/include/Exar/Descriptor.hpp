@@ -29,7 +29,8 @@ namespace Exar {
 
 		struct DeviceMemoryCreateInfo {
 			size_t size = 0;
-			const AreaMemoryCreateInfo* areaMemoryInfo;
+			u32 heapCount = 0;
+			const HeapCreateInfo* areaMemoryInfo;
 		};
 	}
 

@@ -1,4 +1,5 @@
 #include "Exar/Internal/DeviceMemory.hpp"
+#include "Exar/Internal/Memory.hpp"
 #include "Exar/Internal/AreaMemory.hpp"
 
 #include <stdexcept>

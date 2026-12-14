@@ -27,6 +27,7 @@ namespace Exar::Memory
 
 	class Heap
 	{
+		friend class DeviceMemory;
 	public:
 		Heap() = default;
 
