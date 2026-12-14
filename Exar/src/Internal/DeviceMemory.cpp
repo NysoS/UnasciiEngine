@@ -113,10 +113,23 @@ Exar::Result Exar::DeviceMemory::createHeapMemory(const V2::HeapCreateInfo& pCre
 	size_t lAlignOffset = MemoryOperation::alignUp(mMemoryInfo.offset, AlignMemory::ALIGN_8);
 	size_t lSizeWithPadding = (lAlignOffset - mMemoryInfo.offset) + pCreateInfo.size;
 
-	if (lSizeWithPadding > mMemoryInfo.size) return Result::ERROR_OUT_OF_MEMORY;
+	if (lSizeWithPadding + mMemoryInfo.offset > mMemoryInfo.size) return Result::ERROR_OUT_OF_MEMORY;
 
+	Memory::Heap lHeap{};
+	lHeap.mAllocatorType = pCreateInfo.allocatorType;
+	lHeap.mMaxSize = pCreateInfo.size;
+	lHeap.mHeap = reinterpret_cast<VRam>(lVram + lAlignOffset);
+	lHeap.mArea.reserve(pCreateInfo.areaCount);
 
-	//mMemoryInfo.heaps[lAllocatorType] = 
+	for (u32 i = 0; i < pCreateInfo.areaCount; ++i)
+	{
+		Result lResultAreaCreated = lHeap.createArea(pCreateInfo.areaMemory[i]);
+		if (lResultAreaCreated != Result::SUCCESS) return lResultAreaCreated;
+	}
+
+	mMemoryInfo.heaps[lAllocatorType] = std::move(lHeap);
+
+	mMemoryInfo.offset += lSizeWithPadding;
 
 	return Result::SUCCESS;
 }
