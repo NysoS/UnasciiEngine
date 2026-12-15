@@ -27,6 +27,7 @@ Exar::Result Exar::Memory::Heap::createArea(const V2::AreaMemoryCreateInfo& pCre
 			.size = lSize,
 			.slotCount = pCreateInfo.slotCount,
 			.stride = pCreateInfo.stride,
+			.areaType = pCreateInfo.areaType
 		};
 	}
 	else if (mAllocatorType == AllocatorType::LINEAR_ALLOCATOR)

@@ -32,7 +32,8 @@ namespace Exar::Memory
 		Heap() = default;
 
 		Result createArea(const V2::AreaMemoryCreateInfo& pCreateInfo);
-		Result clearArea();
+		Result clearAreas();
+		Result findArea(AreaMemoryType lAreaType, VRam* pVram);
 	private:
 
 		VRam mHeap = EXAR_NULL_HANDLE;

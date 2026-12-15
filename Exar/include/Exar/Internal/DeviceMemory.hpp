@@ -18,7 +18,6 @@ namespace Exar
 		[[nodiscard]] Result clearMemory();
 
 		Result createAreaMemory(const AreaMemoryCreateInfo& pAreaCreateInfo, VRam lVram);
-		//Memory clearAreaMemory();
 
 		DeviceMemory(const DeviceMemory&) = delete;
 		DeviceMemory& operator=(const DeviceMemory&) = delete;
@@ -37,8 +36,11 @@ namespace Exar
 			};
 		}
 
+		[[nodiscard]] Result findRegionAddress(const V2::FindRegionAddressInfo& pFindRegionInfo, VRam* pRegion);
+
 	private:
-		Result createHeapMemory(const V2::HeapCreateInfo& pCreateInfo);
+		Result createHeap(const V2::HeapCreateInfo& pCreateInfo);
+		Result clearHeaps();
 
 		std::unique_ptr<AreaMemory> mSwapchainArea;
 		std::unique_ptr<AreaMemory> mCommandPoolArea;
