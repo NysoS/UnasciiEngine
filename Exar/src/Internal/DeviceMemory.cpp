@@ -145,3 +145,17 @@ Exar::Result Exar::DeviceMemory::createHeap(const V2::HeapCreateInfo& pCreateInf
 
 	return Result::SUCCESS;
 }
+
+Exar::Result Exar::DeviceMemory::clearHeaps()
+{
+	for (Memory::Heap& lHeap : mMemoryInfo.heaps)
+	{
+		Result lResultAreasClear = lHeap.clearAreas();
+		if (lResultAreasClear != Result::SUCCESS) return lResultAreasClear;
+		lHeap.mAreas.clear();
+		lHeap.mOffset = 0;
+		lHeap.mHeap = EXAR_NULL_HANDLE;
+	}
+
+	return Result::SUCCESS;
+}
