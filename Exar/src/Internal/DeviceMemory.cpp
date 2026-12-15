@@ -38,7 +38,7 @@ Exar::Result Exar::DeviceMemory::clearMemory()
 	return Result::SUCCESS;
 }
 
-Exar::Result Exar::DeviceMemory::createAreaMemory(const AreaMemoryCreateInfo& pAreaCreateInfo, Memory lVram)
+Exar::Result Exar::DeviceMemory::createAreaMemory(const AreaMemoryCreateInfo& pAreaCreateInfo, VRam lVram)
 {
 	std::cout << "createAreaMemory" << std::endl;
 	if (!pAreaCreateInfo.pageMemory) return Result::ERROR_INVALID_ARG;
@@ -117,7 +117,7 @@ Exar::Result Exar::DeviceMemory::createHeap(const V2::HeapCreateInfo& pCreateInf
 {
 	if (pCreateInfo.size == 0) return Result::ERROR_INVALID_SIZE;
 
-	u32 lAllocatorType = static_cast<u32>(pCreateInfo.allocatorType);
+	u32 lHeapMemoryType = static_cast<u32>(pCreateInfo.type);
 	
 	u8* lVram = reinterpret_cast<u8*>(mMemoryInfo.vram);
 
