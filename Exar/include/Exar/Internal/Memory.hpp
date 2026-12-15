@@ -9,18 +9,20 @@ namespace Exar::Memory
 	struct PoolArea
 	{
 		VRam region;
-		size_t size;
-		size_t slotCount;
+		size_t size = 0;
+		size_t slotCount = 0;
 		size_t cursor = 0;
-		size_t stride;
-		EXAR_HANDLE freeHead;
+		size_t stride = 0;
+		EXAR_HANDLE freeHead = EXAR_NULL_HANDLE;
+		AreaMemoryType areaType;
 	};
 
 	struct LinearArea
 	{
 		VRam region;
-		size_t size;
-		size_t offset;
+		size_t size = 0;
+		size_t offset = 0;
+		AreaMemoryType areaType;
 	};
 
 	using AnyArea = std::variant<PoolArea, LinearArea>;
@@ -40,8 +42,9 @@ namespace Exar::Memory
 		size_t mSize = 0;
 		size_t mMaxSize = 0;
 		size_t mOffset = 0;
-		std::vector<AnyArea> mArea{};
+		std::vector<AnyArea> mAreas{};
 		AllocatorType mAllocatorType;
+		HeapMemoryType mType;
 	};
 }
 
