@@ -103,7 +103,17 @@ Exar::AreaMemory* Exar::DeviceMemory::getAreaMemory(const AreaMemoryType& pAreaT
 	return nullptr;
 }
 
-Exar::Result Exar::DeviceMemory::createHeapMemory(const V2::HeapCreateInfo& pCreateInfo)
+Exar::Result Exar::DeviceMemory::findRegionAddress(const V2::FindRegionAddressInfo& pFindRegionInfo, VRam* pRegion)
+{
+	if (!pRegion) return Result::NULL_POINTER;
+
+	u32 lHeapMemoryType = static_cast<u32>(pFindRegionInfo.heapType);
+	Memory::Heap lHeap = mMemoryInfo.heaps[lHeapMemoryType];
+
+	return lHeap.findArea(pFindRegionInfo.areaType, pRegion);
+}
+
+Exar::Result Exar::DeviceMemory::createHeap(const V2::HeapCreateInfo& pCreateInfo)
 {
 	if (pCreateInfo.size == 0) return Result::ERROR_INVALID_SIZE;
 

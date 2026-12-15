@@ -35,14 +35,61 @@ Exar::Result Exar::Memory::Heap::createArea(const V2::AreaMemoryCreateInfo& pCre
 		lArea = LinearArea{
 			.region = reinterpret_cast<VRam>(lVramAdd),
 			.size = lSize,
+			.areaType = pCreateInfo.areaType
 		};
 	}
-	mArea.push_back(lArea);
+	mAreas.push_back(lArea);
 
 	return Result::SUCCESS;
 }
 
-Exar::Result Exar::Memory::Heap::clearArea()
+Exar::Result Exar::Memory::Heap::clearAreas()
 {
+	for (auto& lArea : mAreas)
+	{
+		std::visit([](auto&& lArg) {
+			using Type = std::decay_t<decltype(lArg)>;
+			
+			if constexpr (std::is_same_v<Type, PoolArea>) 
+			{
+				lArg.region = EXAR_NULL_HANDLE;
+				lArg.cursor = 0;
+				lArg.freeHead = EXAR_NULL_HANDLE;
+			}
+			else if constexpr (std::is_same_v<Type, LinearArea>) 
+			{
+				lArg.region = EXAR_NULL_HANDLE;
+				lArg.offset = 0;
+			}
+			else 
+			{
+				static_assert(false, "Area Type not defined");
+			}
+
+		}, lArea);
+	}
+
 	return Result::SUCCESS;
+}
+
+Exar::Result Exar::Memory::Heap::findArea(AreaMemoryType lAreaType, VRam* pVram)
+{
+	if (!pVram) return Result::NULL_POINTER;
+
+	for (auto& lArea : mAreas)
+	{
+		auto lShouldReturn = std::visit([&](auto&& lArg) -> bool {
+			if (lArg.areaType == lAreaType)
+			{
+				*pVram = lArg.region;
+				return true;
+			}
+
+			return false;
+		}, lArea);
+
+		if (lShouldReturn) return Result::SUCCESS;
+	}
+
+	return Result::ERROR_RESSOURCE_TYPE;
 }
