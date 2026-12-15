@@ -12,8 +12,14 @@ namespace Exar {
 	};
 
 	namespace V2 {
+		struct FindRegionAddressInfo {
+			HeapMemoryType heapType;
+			AreaMemoryType areaType;
+		};
+
 		struct HeapCreateInfo {
 			// a voir pour le user mode
+			HeapMemoryType type;
 			AllocatorType allocatorType;
 			size_t size = 0;
 			u32 areaCount = 0;
