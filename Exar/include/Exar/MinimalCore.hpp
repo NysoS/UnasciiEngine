@@ -69,8 +69,9 @@ namespace Exar {
 
 		ERROR_MEMORY_CLEANUP,
 		ERROR_RESSOURCE_TYPE,
+		ERROR_INVALID_DEVICE_MEMORY,
 
-		FENCE_PROCESSING
+		FENCE_PROCESSING,
 	};
 
 	enum class ExarBool : uint8_t

@@ -18,7 +18,7 @@ namespace Exar
 	class IRessource;
 	class AreaMemory;
 
-	class Allocator 
+	class Allocator // make a handle pointer
 	{
 	public:
 		explicit Allocator();
