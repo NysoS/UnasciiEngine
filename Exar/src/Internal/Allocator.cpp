@@ -164,3 +164,24 @@ Exar::EXAR_HANDLE Exar::Allocator::findRessource(const FindRessourceInfo& pFindI
 
 	return lArea->getMemory(lPage->startOffset);
 }
+
+Exar::Result Exar::Allocator::alloc(DeviceMemory* pDeviceMemory, const V2::AllocationInfo& pInfo, EXAR_HANDLE* pPtr) noexcept
+{
+	if (!pDeviceMemory) return Result::ERROR_INVALID_DEVICE_MEMORY;
+	if (!pPtr) return Result::NULL_POINTER;
+
+	if (pInfo.size == 0) return Result::ERROR_INVALID_ARG;
+	
+	Memory::RegionPtr lRegion;
+	Result lRegionFinded = pDeviceMemory->findRegion({ .heapType = pInfo.heapType, .regionType = pInfo.regionType }, &lRegion);
+	if (!lRegion) return Result::ERROR_RESSOURCE_TYPE;
+
+	std::visit([&](auto&& lArg){
+		using Type = std::decay_t<decltype(lArg)>;
+
+		// Alloc<Type>(&lArg)
+
+	}, *lRegion);
+
+	return Result::SUCCESS;
+}

@@ -35,6 +35,8 @@ namespace Exar
 		size_t getMemoryAreaSizeRemaining(const RegionMemoryType mAreaType) const noexcept;
 		EXAR_HANDLE findRessource(const FindRessourceInfo& pFindInfo) const noexcept;
 
+		[[discard]] Result alloc(DeviceMemory* pDeviceMemory, const V2::AllocationInfo& pInfo, EXAR_HANDLE* pPtr) noexcept;
+
 	private:
 		std::unique_ptr<DeviceMemory> mVram; // Move on device
 		size_t mOffset;
