@@ -36,7 +36,8 @@ namespace Exar::Memory
 
 		Result createRegion(const V2::RegionMemoryCreateInfo& pCreateInfo);
 		Result clearAreas();
-		Result findArea(AreaMemoryType lAreaType, VRam* pVram);
+
+		Result findRegion(RegionMemoryType lRegionType, RegionPtr* pRegion);
 	private:
 
 		VRam mHeap = EXAR_NULL_HANDLE;

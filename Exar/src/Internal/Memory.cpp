@@ -72,21 +72,21 @@ Exar::Result Exar::Memory::Heap::clearAreas()
 	return Result::SUCCESS;
 }
 
-Exar::Result Exar::Memory::Heap::findArea(AreaMemoryType lAreaType, VRam* pVram)
+Exar::Result Exar::Memory::Heap::findRegion(RegionMemoryType pRegionType, RegionPtr* pRegion)
 {
-	if (!pVram) return Result::NULL_POINTER;
+	if (!pRegion) return Result::ERROR_INVALID_ARG;
 
-	for (auto& lArea : mAreas)
+	for (auto& lRegion : mRegions)
 	{
 		auto lShouldReturn = std::visit([&](auto&& lArg) -> bool {
-			if (lArg.areaType == lAreaType)
+			if (lArg.regionType == pRegionType)
 			{
-				*pVram = lArg.region;
+				*pRegion = &lRegion;
 				return true;
 			}
 
 			return false;
-		}, lArea);
+			}, lRegion);
 
 		if (lShouldReturn) return Result::SUCCESS;
 	}

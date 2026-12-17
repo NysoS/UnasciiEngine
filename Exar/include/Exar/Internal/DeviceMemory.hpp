@@ -36,8 +36,7 @@ namespace Exar
 			};
 		}
 
-		[[nodiscard]] Result findRegionAddress(const V2::FindRegionAddressInfo& pFindRegionInfo, VRam* pRegion);
-
+		[[nodiscard]] Result findRegion(const V2::FindRegionAddressInfo& pFindRegionInfo, Memory::RegionPtr* pRegion);
 	private:
 		Result createHeap(const V2::HeapCreateInfo& pCreateInfo);
 		Result clearHeaps();
