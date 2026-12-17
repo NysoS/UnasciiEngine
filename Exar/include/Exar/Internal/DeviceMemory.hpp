@@ -22,7 +22,7 @@ namespace Exar
 		DeviceMemory(const DeviceMemory&) = delete;
 		DeviceMemory& operator=(const DeviceMemory&) = delete;
 
-		AreaMemory* getAreaMemory(const AreaMemoryType& pAreaType) const;
+		AreaMemory* getAreaMemory(const RegionMemoryType& pAreaType) const;
 
 		inline std::vector<const AreaMemory*> getAreaFamilies() noexcept {
 			return {

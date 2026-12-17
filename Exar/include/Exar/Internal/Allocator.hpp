@@ -32,11 +32,11 @@ namespace Exar
 		EXAR_HANDLE alloc(const AllocatorCreateInfo& pDesc, const MemoryRequirement& pRequirement) noexcept;
 		bool dealloc(EXAR_HANDLE pRessource, const AllocatorCreateInfo& pDesc) noexcept;
 
-		size_t getMemoryAreaSizeRemaining(const AreaMemoryType mAreaType) const noexcept;
+		size_t getMemoryAreaSizeRemaining(const RegionMemoryType mAreaType) const noexcept;
 		EXAR_HANDLE findRessource(const FindRessourceInfo& pFindInfo) const noexcept;
 
 	private:
-		std::unique_ptr<DeviceMemory> mVram; // Device has a owner ptr
+		std::unique_ptr<DeviceMemory> mVram; // Move on device
 		size_t mOffset;
 		size_t mMemorySizeRemaining;
 	};

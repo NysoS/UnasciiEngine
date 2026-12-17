@@ -1,6 +1,6 @@
 #include "Exar/Internal/Memory.hpp"
 
-Exar::Result Exar::Memory::Heap::createArea(const V2::AreaMemoryCreateInfo& pCreateInfo)
+Exar::Result Exar::Memory::Heap::createRegion(const V2::RegionMemoryCreateInfo& pCreateInfo)
 {
 	size_t lSize = mAllocatorType == AllocatorType::POOL_ALLOCATOR ? pCreateInfo.slotCount * pCreateInfo.stride : pCreateInfo.size;
 
@@ -15,55 +15,55 @@ Exar::Result Exar::Memory::Heap::createArea(const V2::AreaMemoryCreateInfo& pCre
 
 	u8* lHeapBase = reinterpret_cast<u8*>(mHeap);
 		
-	AnyArea lArea;
+	AnyRegion lRegion;
 
 	EXAR_HANDLE lVramAdd = VirtualAlloc(lHeapBase + lAllignOffset, lSize, MEM_COMMIT, PAGE_READWRITE);
 	if (!lVramAdd) return Result::ERROR_ALLOCATOR_NULL_POINTER;
 
 	if (mAllocatorType == AllocatorType::POOL_ALLOCATOR)
 	{
-		lArea = PoolArea{
-			.region = reinterpret_cast<VRam>(lVramAdd),
+		lRegion = PoolArea{
+			.ram = reinterpret_cast<VRam>(lVramAdd),
 			.size = lSize,
 			.slotCount = pCreateInfo.slotCount,
 			.stride = pCreateInfo.stride,
-			.areaType = pCreateInfo.areaType
+			.regionType = pCreateInfo.regionType
 		};
 	}
 	else if (mAllocatorType == AllocatorType::LINEAR_ALLOCATOR)
 	{
-		lArea = LinearArea{
-			.region = reinterpret_cast<VRam>(lVramAdd),
+		lRegion = LinearArea{
+			.ram = reinterpret_cast<VRam>(lVramAdd),
 			.size = lSize,
-			.areaType = pCreateInfo.areaType
+			.regionType = pCreateInfo.regionType
 		};
 	}
-	mAreas.push_back(lArea);
+	mRegions.push_back(lRegion);
 
 	return Result::SUCCESS;
 }
 
 Exar::Result Exar::Memory::Heap::clearAreas()
 {
-	for (auto& lArea : mAreas)
+	for (auto& lArea : mRegions)
 	{
 		std::visit([](auto&& lArg) {
 			using Type = std::decay_t<decltype(lArg)>;
 			
 			if constexpr (std::is_same_v<Type, PoolArea>) 
 			{
-				lArg.region = EXAR_NULL_HANDLE;
+				lArg.ram = EXAR_NULL_HANDLE;
 				lArg.cursor = 0;
 				lArg.freeHead = EXAR_NULL_HANDLE;
 			}
 			else if constexpr (std::is_same_v<Type, LinearArea>) 
 			{
-				lArg.region = EXAR_NULL_HANDLE;
+				lArg.ram = EXAR_NULL_HANDLE;
 				lArg.offset = 0;
 			}
 			else 
 			{
-				static_assert(false, "Area Type not defined");
+				static_assert(false, "Region Type not defined");
 			}
 
 		}, lArea);

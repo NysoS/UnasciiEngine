@@ -78,7 +78,7 @@ Exar::Result Exar::DeviceMemory::createAreaMemory(const AreaMemoryCreateInfo& pA
 	}
 }
 
-Exar::AreaMemory* Exar::DeviceMemory::getAreaMemory(const AreaMemoryType& pAreaType) const
+Exar::AreaMemory* Exar::DeviceMemory::getAreaMemory(const RegionMemoryType& pAreaType) const
 {
 	switch (pAreaType)
 	{
@@ -103,14 +103,14 @@ Exar::AreaMemory* Exar::DeviceMemory::getAreaMemory(const AreaMemoryType& pAreaT
 	return nullptr;
 }
 
-Exar::Result Exar::DeviceMemory::findRegionAddress(const V2::FindRegionAddressInfo& pFindRegionInfo, VRam* pRegion)
+Exar::Result Exar::DeviceMemory::findRegion(const V2::FindRegionAddressInfo& pFindRegionInfo, Memory::RegionPtr* pRegion)
 {
 	if (!pRegion) return Result::NULL_POINTER;
 
 	u32 lHeapMemoryType = static_cast<u32>(pFindRegionInfo.heapType);
 	Memory::Heap lHeap = mMemoryInfo.heaps[lHeapMemoryType];
 
-	return lHeap.findArea(pFindRegionInfo.areaType, pRegion);
+	return lHeap.findRegion(pFindRegionInfo.regionType, pRegion);
 }
 
 Exar::Result Exar::DeviceMemory::createHeap(const V2::HeapCreateInfo& pCreateInfo)
@@ -131,11 +131,11 @@ Exar::Result Exar::DeviceMemory::createHeap(const V2::HeapCreateInfo& pCreateInf
 	lHeap.mAllocatorType = pCreateInfo.allocatorType;
 	lHeap.mMaxSize = pCreateInfo.size;
 	lHeap.mHeap = reinterpret_cast<VRam>(lVram + lAlignOffset);
-	lHeap.mAreas.reserve(pCreateInfo.areaCount);
+	lHeap.mRegions.reserve(pCreateInfo.regionCount);
 
-	for (u32 i = 0; i < pCreateInfo.areaCount; ++i)
+	for (u32 i = 0; i < pCreateInfo.regionCount; ++i)
 	{
-		Result lResultAreaCreated = lHeap.createArea(pCreateInfo.areaMemory[i]);
+		Result lResultAreaCreated = lHeap.createRegion(pCreateInfo.pRegions[i]);
 		if (lResultAreaCreated != Result::SUCCESS) return lResultAreaCreated;
 	}
 
@@ -152,7 +152,7 @@ Exar::Result Exar::DeviceMemory::clearHeaps()
 	{
 		Result lResultAreasClear = lHeap.clearAreas();
 		if (lResultAreasClear != Result::SUCCESS) return lResultAreasClear;
-		lHeap.mAreas.clear();
+		lHeap.mRegions.clear();
 		lHeap.mOffset = 0;
 		lHeap.mHeap = EXAR_NULL_HANDLE;
 	}

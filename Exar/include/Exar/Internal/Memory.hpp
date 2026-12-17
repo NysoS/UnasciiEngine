@@ -8,24 +8,25 @@ namespace Exar::Memory
 {
 	struct PoolArea
 	{
-		VRam region;
+		VRam ram;
 		size_t size = 0;
 		size_t slotCount = 0;
 		size_t cursor = 0;
 		size_t stride = 0;
 		EXAR_HANDLE freeHead = EXAR_NULL_HANDLE;
-		AreaMemoryType areaType;
+		RegionMemoryType regionType;
 	};
 
 	struct LinearArea
 	{
-		VRam region;
+		VRam ram;
 		size_t size = 0;
 		size_t offset = 0;
-		AreaMemoryType areaType;
+		RegionMemoryType regionType;
 	};
 
-	using AnyArea = std::variant<PoolArea, LinearArea>;
+	using AnyRegion = std::variant<PoolArea, LinearArea>;
+	using RegionPtr = AnyRegion*;
 
 	class Heap
 	{
@@ -33,7 +34,7 @@ namespace Exar::Memory
 	public:
 		Heap() = default;
 
-		Result createArea(const V2::AreaMemoryCreateInfo& pCreateInfo);
+		Result createRegion(const V2::RegionMemoryCreateInfo& pCreateInfo);
 		Result clearAreas();
 		Result findArea(AreaMemoryType lAreaType, VRam* pVram);
 	private:
@@ -42,7 +43,7 @@ namespace Exar::Memory
 		size_t mSize = 0;
 		size_t mMaxSize = 0;
 		size_t mOffset = 0;
-		std::vector<AnyArea> mAreas{};
+		std::vector<AnyRegion> mRegions{};
 		AllocatorType mAllocatorType;
 		HeapMemoryType mType;
 	};
