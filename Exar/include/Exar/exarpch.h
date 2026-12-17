@@ -26,5 +26,6 @@
 #include <stop_token>
 #include <semaphore>
 #include <assert.h>
+#include <variant>
 
 #endif // EXARPCH_H

@@ -83,7 +83,7 @@ Exar::Result Exar::Device_::allocateResourceMemory(void** pMemory, const Allocat
 	return Result::SUCCESS;
 }
 
-bool Exar::Device_::updateResourceData(Memory& pMemHandle, const MemoryRequirement& pRequirement, std::span<const u8> pData) noexcept
+bool Exar::Device_::updateResourceData(VRam& pMemHandle, const MemoryRequirement& pRequirement, std::span<const u8> pData) noexcept
 {
 	void* lPtr = static_cast<void*>(pMemHandle);
 	if (!lPtr || pData.empty()) return false;
@@ -126,7 +126,7 @@ Exar::Result Exar::Device_::createImage(Image* pImage, const AllocatorCreateInfo
 	if (pRequirement.sizeInBytes == 0) return Result::ERROR_INVALID_SIZE;
 
 	void* lImagePtr = nullptr;
-	Result lResult = createResourceObject(&lImagePtr, pInfo, AreaMemoryType::IMAGE);
+	Result lResult = createResourceObject(&lImagePtr, pInfo, RegionMemoryType::IMAGE);
 	if (lResult != Result::SUCCESS) return lResult;
 
 	Image_* lImage = reinterpret_cast<Image_*>(lImagePtr);

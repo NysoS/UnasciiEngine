@@ -13,10 +13,10 @@ namespace Exar
 		explicit AreaMemory();
 		~AreaMemory();
 
-		Result createMemory(const AreaMemoryCreateInfo& pAreaCreateInfo, Memory lVram);
+		Result createMemory(const AreaMemoryCreateInfo& pAreaCreateInfo, VRam lVram);
 
-		Memory getMemory(u32 pOffset = 0);
-		Memory getMemory(u32 pOffset = 0) const;
+		VRam getMemory(u32 pOffset = 0);
+		VRam getMemory(u32 pOffset = 0) const;
 		const PageMemory* getPage(u32 pIndex) const;
 		inline const size_t getSize() const noexcept {
 			return mSize;
@@ -26,7 +26,7 @@ namespace Exar
 		Result deallocate(size_t pSize, u32 pPageIndex = 0);
 
 	private:
-		Memory mHandle;
+		VRam mHandle;
 		size_t mSize;
 		size_t mTotalSize;
 		std::vector<PageMemory*> mPages;
