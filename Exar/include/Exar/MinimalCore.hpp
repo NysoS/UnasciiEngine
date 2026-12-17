@@ -94,7 +94,7 @@ namespace Exar {
 		COUNT
 	};
 
-	enum class AreaMemoryType : uint32_t
+	enum class RegionMemoryType : uint32_t
 	{
 		NONE = 0,
 		SWAPCHAIN,
@@ -104,7 +104,8 @@ namespace Exar {
 		TEXTURE,
 		FENCE,
 		SEMAPHORE,
-		QUEUE
+		QUEUE, 
+		COUNT
 	};
 
 	enum class MemoryType : uint32_t // todo: remove
