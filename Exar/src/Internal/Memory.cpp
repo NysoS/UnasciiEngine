@@ -6,8 +6,8 @@ Exar::Result Exar::Memory::Heap::createRegion(const V2::RegionMemoryCreateInfo& 
 
 	if (lSize == 0) return Result::ERROR_INVALID_SIZE;
 	
-	// align heap offset to 8
-	size_t lAllignOffset = MemoryOperation::alignUp(mOffset, AlignMemory::ALIGN_8);
+	// align heap offset to 4096 kio (4ko)
+	size_t lAllignOffset = MemoryOperation::alignUp(mOffset, AlignMemory::ALIGN_PAGE);
 	// calcul padding
 	size_t lSizeWithPadding = (lAllignOffset - mOffset) + lSize;
 	
@@ -39,6 +39,7 @@ Exar::Result Exar::Memory::Heap::createRegion(const V2::RegionMemoryCreateInfo& 
 		};
 	}
 	mRegions.push_back(lRegion);
+	mOffset += lSizeWithPadding;
 
 	return Result::SUCCESS;
 }

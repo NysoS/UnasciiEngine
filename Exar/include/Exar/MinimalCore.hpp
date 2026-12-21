@@ -150,7 +150,8 @@ namespace Exar {
 		ALIGN_8 = 8,
 		ALIGN_16 = 16,
 		ALIGN_32 = 32,
-		ALIGN_64 = 64
+		ALIGN_64 = 64,
+		ALIGN_PAGE = 4096
 	};
 
 	enum class PixelFormat : uint32_t
