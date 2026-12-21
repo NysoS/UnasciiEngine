@@ -15,7 +15,6 @@ Exar::DeviceMemory::~DeviceMemory()
 
 [[nodiscard]] Exar::Result Exar::DeviceMemory::createMemory(const V2::DeviceMemoryCreateInfo& pDeviceMemoryCreateInfo)
 {
-	if (pDeviceMemoryCreateInfo.areaMemoryInfo == EXAR_NULL_HANDLE) return Result::ERROR_MEMORY_ALLOCATION;
 	if (pDeviceMemoryCreateInfo.size == 0) return Result::ERROR_INVALID_SIZE;
 
 	EXAR_HANDLE lVram = VirtualAlloc(NULL, pDeviceMemoryCreateInfo.size, MEM_RESERVE, PAGE_READWRITE);

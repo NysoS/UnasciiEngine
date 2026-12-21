@@ -170,7 +170,7 @@ Exar::Result Exar::Allocator::alloc(DeviceMemory* pDeviceMemory, const V2::Alloc
 	if (!pDeviceMemory) return Result::ERROR_INVALID_DEVICE_MEMORY;
 	if (!pPtr) return Result::NULL_POINTER;
 
-	if (pInfo.size == 0) return Result::ERROR_INVALID_ARG;
+	if (pInfo.size == 0) return Result::ERROR_INVALID_SIZE;
 	
 	Memory::RegionPtr lRegion;
 	Result lRegionFinded = pDeviceMemory->findRegion({ .heapType = pInfo.heapType, .regionType = pInfo.regionType }, &lRegion);
