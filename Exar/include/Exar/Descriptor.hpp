@@ -11,10 +11,46 @@ namespace Exar {
 		MemoryModeFlags mode = MemoryModeFlagBits::READ | MemoryModeFlagBits::WRITE;
 	};
 
+	namespace V2 {
+		struct AllocationInfo {
+			size_t size;
+			AlignMemory align = AlignMemory::ALIGN_8;
+			HeapMemoryType heapType;
+			RegionMemoryType regionType;
+		};
+
+		struct FindRegionAddressInfo {
+			HeapMemoryType heapType;
+			RegionMemoryType regionType;
+		};
+
+		struct EXA_API HeapCreateInfo {
+			// a voir pour le user mode
+			HeapMemoryType type;
+			AllocatorType allocatorType;
+			size_t size = 0;
+			u32 regionCount = 0;
+			const RegionMemoryCreateInfo* pRegions;
+		};
+
+		struct EXA_API RegionMemoryCreateInfo {
+			RegionMemoryType regionType;
+			size_t size = 0;
+			size_t slotCount = 0; // only for pool allocators
+			size_t stride = 0; // only for pool allocator
+		};
+
+		struct EXA_API DeviceMemoryCreateInfo {
+			size_t size = 0;
+			u32 heapCount = 0;
+			const HeapCreateInfo* pHeaps;
+		};
+	}
+
 	struct AreaMemoryCreateInfo
 	{
 		MemoryModeFlags mode;
-		AreaMemoryType areaType;
+		RegionMemoryType areaType;
 		u32 pageCount = 1;
 		size_t size;
 		const PageMemoryCreateInfo* pageMemory;
@@ -31,7 +67,7 @@ namespace Exar {
 	{
 		size_t totalSize = 0;
 		AlignMemory align = AlignMemory::ALIGN_32;
-		AreaMemoryType areaType = AreaMemoryType::NONE;
+		RegionMemoryType areaType = RegionMemoryType::NONE;
 		u32	pageIndex = 0;
 		AllocationMode mode = AllocationMode::ALLOC_HEAP;
 	};

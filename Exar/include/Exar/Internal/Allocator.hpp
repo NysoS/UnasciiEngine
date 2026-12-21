@@ -18,7 +18,7 @@ namespace Exar
 	class IRessource;
 	class AreaMemory;
 
-	class Allocator 
+	class Allocator // make a handle pointer
 	{
 	public:
 		explicit Allocator();
@@ -32,12 +32,13 @@ namespace Exar
 		EXAR_HANDLE alloc(const AllocatorCreateInfo& pDesc, const MemoryRequirement& pRequirement) noexcept;
 		bool dealloc(EXAR_HANDLE pRessource, const AllocatorCreateInfo& pDesc) noexcept;
 
-		size_t getMemoryAreaSizeRemaining(const AreaMemoryType mAreaType) const noexcept;
+		size_t getMemoryAreaSizeRemaining(const RegionMemoryType mAreaType) const noexcept;
 		EXAR_HANDLE findRessource(const FindRessourceInfo& pFindInfo) const noexcept;
 
-	private:
+		[[discard]] Result alloc(DeviceMemory* pDeviceMemory, const V2::AllocationInfo& pInfo, EXAR_HANDLE* pPtr) noexcept;
 
-		std::unique_ptr<DeviceMemory> mVram; // Device has a owner ptr
+	private:
+		std::unique_ptr<DeviceMemory> mVram; // Move on device
 		size_t mOffset;
 		size_t mMemorySizeRemaining;
 	};

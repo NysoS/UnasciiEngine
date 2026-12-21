@@ -16,7 +16,8 @@
 #define DECLARE_EXAR_HANDLE(name) typedef class name##_ *name;
 
 namespace Exar {
-	DECLARE_EXAR_HANDLE(Memory);
+	DECLARE_EXAR_HANDLE(Memory); // to remove
+	DECLARE_EXAR_HANDLE(VRam);
 	DECLARE_EXAR_HANDLE(Surface);
 	DECLARE_EXAR_HANDLE(Image);
 	DECLARE_EXAR_HANDLE(ImageView);
@@ -64,11 +65,13 @@ namespace Exar {
 		ERROR_ALLOCATOR_NULL_POINTER,
 		ERROR_MEMORY_ALLOCATION,
 		ERROR_MEMORY_NULL_HANDLE,
+		ERROR_MEMORY_CREATION,
 
 		ERROR_MEMORY_CLEANUP,
 		ERROR_RESSOURCE_TYPE,
+		ERROR_INVALID_DEVICE_MEMORY,
 
-		FENCE_PROCESSING
+		FENCE_PROCESSING,
 	};
 
 	enum class ExarBool : uint8_t
@@ -77,7 +80,22 @@ namespace Exar {
 		B_TRUE
 	};
 
-	enum class AreaMemoryType : uint32_t
+	enum class AllocatorType : uint32_t
+	{
+		POOL_ALLOCATOR,
+		LINEAR_ALLOCATOR,
+		BUDDY_ALLOCATOR, // maybe later
+	};
+
+	enum class HeapMemoryType : uint32_t
+	{
+		HANDLE,
+		STORAGE,
+		TRANSIENT,
+		COUNT
+	};
+
+	enum class RegionMemoryType : uint32_t
 	{
 		NONE = 0,
 		SWAPCHAIN,
@@ -87,10 +105,11 @@ namespace Exar {
 		TEXTURE,
 		FENCE,
 		SEMAPHORE,
-		QUEUE
+		QUEUE, 
+		COUNT
 	};
 
-	enum class MemoryType : uint32_t
+	enum class MemoryType : uint32_t // todo: remove
 	{
 		AREA = 0,
 		BLOC
@@ -128,9 +147,11 @@ namespace Exar {
 
 	enum class AlignMemory : size_t
 	{
+		ALIGN_8 = 8,
 		ALIGN_16 = 16,
 		ALIGN_32 = 32,
-		ALIGN_64 = 64
+		ALIGN_64 = 64,
+		ALIGN_PAGE = 4096
 	};
 
 	enum class PixelFormat : uint32_t

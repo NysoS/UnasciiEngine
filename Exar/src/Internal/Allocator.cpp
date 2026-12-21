@@ -38,7 +38,7 @@ Exar::Result Exar::Allocator::createDeviceMemory(const DeviceMemoryCreateInfo& p
 		void* lMemPtr = VirtualAlloc(NULL, lAreaSize, MEM_RESERVE, PAGE_READWRITE);
 		if (!lMemPtr) return Result::ERROR_MEMORY_ALLOCATION; //throw std::exception("Impossible to alloc size on device");
 
-		Result lResult = mVram->createAreaMemory(lArea, (Memory)lMemPtr);
+		Result lResult = mVram->createAreaMemory(lArea, (VRam)lMemPtr);
 		if (lResult != Result::SUCCESS) return lResult;
 
 		EXAR_MEMORY_LOG(stdout, "------- [MEM - Create Area] -------\n");
@@ -56,7 +56,7 @@ Exar::EXAR_HANDLE Exar::Allocator::alloc(const AllocatorCreateInfo& pDesc, const
 	// TODO: check allocation mod
 
 	// Check area type and page index avaiblable
-	if (pDesc.areaType == AreaMemoryType::NONE) return nullptr;
+	if (pDesc.areaType == RegionMemoryType::NONE) return nullptr;
 
 	// Get specific area
 	auto* lArea = mVram->getAreaMemory(pDesc.areaType);
@@ -111,7 +111,7 @@ Exar::EXAR_HANDLE Exar::Allocator::alloc(const AllocatorCreateInfo& pDesc, const
 bool Exar::Allocator::dealloc(EXAR_HANDLE pRessource, const AllocatorCreateInfo& pDesc) noexcept
 {
 	// TODO: check allocation mod
-	if (pDesc.areaType == AreaMemoryType::NONE) return false;
+	if (pDesc.areaType == RegionMemoryType::NONE) return false;
 
 	u8* lRessourceAddr = reinterpret_cast<u8*>(pRessource);
 	if (!lRessourceAddr) return false;
@@ -141,7 +141,7 @@ bool Exar::Allocator::dealloc(EXAR_HANDLE pRessource, const AllocatorCreateInfo&
 	return true;
 }
 
-size_t Exar::Allocator::getMemoryAreaSizeRemaining(const AreaMemoryType mAreaType) const noexcept
+size_t Exar::Allocator::getMemoryAreaSizeRemaining(const RegionMemoryType mAreaType) const noexcept
 {
 	if (!mVram) return 0;
 
@@ -163,4 +163,25 @@ Exar::EXAR_HANDLE Exar::Allocator::findRessource(const FindRessourceInfo& pFindI
 	if (!lPage) return nullptr;
 
 	return lArea->getMemory(lPage->startOffset);
+}
+
+Exar::Result Exar::Allocator::alloc(DeviceMemory* pDeviceMemory, const V2::AllocationInfo& pInfo, EXAR_HANDLE* pPtr) noexcept
+{
+	if (!pDeviceMemory) return Result::ERROR_INVALID_DEVICE_MEMORY;
+	if (!pPtr) return Result::NULL_POINTER;
+
+	if (pInfo.size == 0) return Result::ERROR_INVALID_SIZE;
+	
+	Memory::RegionPtr lRegion;
+	Result lRegionFinded = pDeviceMemory->findRegion({ .heapType = pInfo.heapType, .regionType = pInfo.regionType }, &lRegion);
+	if (!lRegion) return Result::ERROR_RESSOURCE_TYPE;
+
+	std::visit([&](auto&& lArg){
+		using Type = std::decay_t<decltype(lArg)>;
+
+		// Alloc<Type>(&lArg)
+
+	}, *lRegion);
+
+	return Result::SUCCESS;
 }
