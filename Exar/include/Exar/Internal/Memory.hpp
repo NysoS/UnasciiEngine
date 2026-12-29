@@ -60,6 +60,10 @@ namespace Exar::MemoryOperation {
 		size_t lAlignValue = (size_t)pAlign;
 		return pOffset & ~(lAlignValue - 1);
 	}
+
+	inline size_t sizeOfAlign(size_t pOffset) noexcept {
+		return alignUp(pOffset, AlignMemory::ALIGN_8);
+	}
 }
 
 #endif // !EXAR_MEMORY_HPP

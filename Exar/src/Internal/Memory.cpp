@@ -2,7 +2,8 @@
 
 Exar::Result Exar::Memory::Heap::createRegion(const V2::RegionMemoryCreateInfo& pCreateInfo)
 {
-	size_t lSize = mAllocatorType == AllocatorType::POOL_ALLOCATOR ? pCreateInfo.slotCount * pCreateInfo.stride : pCreateInfo.size;
+	size_t lStrideAlign = mAllocatorType == AllocatorType::POOL_ALLOCATOR ? MemoryOperation::sizeOfAlign(pCreateInfo.stride) : 0;
+	size_t lSize = mAllocatorType == AllocatorType::POOL_ALLOCATOR ? pCreateInfo.slotCount * lStrideAlign : pCreateInfo.size;
 
 	if (lSize == 0) return Result::ERROR_INVALID_SIZE;
 	
@@ -26,7 +27,7 @@ Exar::Result Exar::Memory::Heap::createRegion(const V2::RegionMemoryCreateInfo& 
 			.ram = reinterpret_cast<VRam>(lVramAdd),
 			.size = lSize,
 			.slotCount = pCreateInfo.slotCount,
-			.stride = pCreateInfo.stride,
+			.stride = lStrideAlign,
 			.regionType = pCreateInfo.regionType
 		};
 	}
