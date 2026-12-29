@@ -173,7 +173,7 @@ Exar::Result Exar::Allocator::alloc(DeviceMemory* pDeviceMemory, const V2::Alloc
 
 	if (pInfo.size == 0) return Result::ERROR_INVALID_SIZE;
 	
-	return updateMemory(pDeviceMemory, { .heapType = pInfo.heapType, .regionType = pInfo.regionType }, [&](auto&& lArg) {
+	return updateMemory(pDeviceMemory, { .heapType = pInfo.heapType, .regionType = pInfo.regionType }, [&](auto& lArg) {
 		using Type = std::decay_t<decltype(lArg)>;
 		return Memory::AllocTraits<Type>::alloc(lArg, pInfo, pPtr);
 	});
@@ -181,7 +181,7 @@ Exar::Result Exar::Allocator::alloc(DeviceMemory* pDeviceMemory, const V2::Alloc
 
 Exar::Result Exar::Allocator::free(DeviceMemory* pDeviceMemory, const V2::FreeInfo& pInfo, EXAR_HANDLE* pPtr) noexcept
 {
-	return updateMemory(pDeviceMemory, { .heapType = pInfo.heapType, .regionType = pInfo.regionType }, [&](auto&& lArg) {
+	return updateMemory(pDeviceMemory, { .heapType = pInfo.heapType, .regionType = pInfo.regionType }, [&](auto& lArg) {
 		using Type = std::decay_t<decltype(lArg)>;
 		return Memory::AllocTraits<Type>::free(lArg, pInfo, pPtr);
 	});
@@ -189,7 +189,7 @@ Exar::Result Exar::Allocator::free(DeviceMemory* pDeviceMemory, const V2::FreeIn
 
 Exar::Result Exar::Allocator::freeAll(DeviceMemory* pDeviceMemory, const V2::FreeInfo& pInfo) noexcept
 {
-	return updateMemory(pDeviceMemory, { .heapType = pInfo.heapType, .regionType = pInfo.regionType }, [&](auto&& lArg) {
+	return updateMemory(pDeviceMemory, { .heapType = pInfo.heapType, .regionType = pInfo.regionType }, [&](auto& lArg) {
 		using Type = std::decay_t<decltype(lArg)>;
 		return Memory::AllocTraits<Type>::freeAll(lArg);
 	});
