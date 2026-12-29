@@ -8,20 +8,25 @@ namespace Exar::Memory {
 	template <typename AllocationType>
 	struct AllocTraits
 	{
-		static Result alloc(AllocationType& pRegion, const V2::AllocationInfo& pInfo, EXAR_HANDLE* pPtr = EXAR_NULL_HANDLE) noexcept
+		[[nodiscard]] static Result alloc(AllocationType& pRegion, const V2::AllocationInfo& pInfo, EXAR_HANDLE* pPtr = EXAR_NULL_HANDLE) noexcept
 		{
-			static_assert("Type not supported");
+			return Result::TYPE_NOT_SUPPORTED;
 		}
 
-		static Result free(AllocationType& pRegion, const V2::FreeInfo& pInfo, EXAR_HANDLE* pPtr = EXAR_NULL_HANDLE) noexcept
+		[[nodiscard]] static Result free(AllocationType& pRegion, const V2::FreeInfo& pInfo, EXAR_HANDLE* pPtr = EXAR_NULL_HANDLE) noexcept
 		{
-			static_assert("Type not supported");
+			return Result::TYPE_NOT_SUPPORTED;
+		}
+
+		[[nodiscard]] static Result freeAll(AllocationType& pRegion) noexcept
+		{
+			return Result::TYPE_NOT_SUPPORTED;
 		}
 	};
 
 	struct AllocTraits<PoolArea>
 	{
-		static Result alloc(PoolArea& pRegion, const V2::AllocationInfo& pInfo, EXAR_HANDLE* pPtr = EXAR_NULL_HANDLE) noexcept
+		[[nodiscard]] static Result alloc(PoolArea& pRegion, const V2::AllocationInfo& pInfo, EXAR_HANDLE* pPtr = EXAR_NULL_HANDLE) noexcept
 		{
 			if (!pPtr) return Result::NULL_POINTER;
 
@@ -39,7 +44,7 @@ namespace Exar::Memory {
 			return Result::SUCCESS;
 		}
 
-		static Result free(PoolArea& pRegion, const V2::FreeInfo& pInfo, EXAR_HANDLE* pPtr = EXAR_NULL_HANDLE) noexcept
+		[[nodiscard]] static Result free(PoolArea& pRegion, const V2::FreeInfo& pInfo, EXAR_HANDLE* pPtr = EXAR_NULL_HANDLE) noexcept
 		{
 			if (!pPtr || !*pPtr) return Result::NULL_POINTER;
 			if (pInfo.size > pRegion.stride) return Result::ERROR_INVALID_SIZE;
@@ -51,11 +56,21 @@ namespace Exar::Memory {
 
 			return Result::SUCCESS;
 		}
+
+		[[nodiscard]] static Result freeAll(PoolArea& pRegion) noexcept
+		{
+			if (!pRegion.ram) return Result::ERROR_MEMORY_NULL_HANDLE;
+
+			pRegion.freeHead = EXAR_NULL_HANDLE;
+			pRegion.cursor = 0;
+
+			return Result::SUCCESS;
+		}
 	};
 
 	struct AllocTraits<LinearArea>
 	{
-		static Result alloc(LinearArea& pRegion, const V2::AllocationInfo& pInfo, EXAR_HANDLE* pPtr = EXAR_NULL_HANDLE) noexcept
+		[[nodiscard]] static Result alloc(LinearArea& pRegion, const V2::AllocationInfo& pInfo, EXAR_HANDLE* pPtr = EXAR_NULL_HANDLE) noexcept
 		{
 			if (!pPtr) return Result::NULL_POINTER;
 
@@ -71,9 +86,16 @@ namespace Exar::Memory {
 			return Result::SUCCESS;
 		}
 
-		// reset all region, use only when destroy all region at one time
-		static Result free(LinearArea& pRegion, const V2::FreeInfo& pInfo, EXAR_HANDLE* pPtr = EXAR_NULL_HANDLE) noexcept
+		[[nodiscard]] static Result free(LinearArea& pRegion, const V2::FreeInfo& pInfo, EXAR_HANDLE* pPtr = EXAR_NULL_HANDLE) noexcept
 		{
+			return Result::TYPE_NOT_SUPPORTED;
+		}
+
+		// reset all region, use only when destroy all region at one time
+		[[nodiscard]] static Result freeAll(LinearArea& pRegion) noexcept
+		{
+			if (!pRegion.ram) return Result::ERROR_MEMORY_NULL_HANDLE;
+
 			pRegion.offset = 0;
 
 			return Result::SUCCESS;

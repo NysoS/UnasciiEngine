@@ -41,6 +41,7 @@ namespace Exar {
 	{
 		SUCCESS = 0,
 		NULL_POINTER,
+		TYPE_NOT_SUPPORTED,
 
 		ERROR_INVALID_ARG,
 
