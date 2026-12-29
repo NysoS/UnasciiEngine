@@ -19,6 +19,12 @@ namespace Exar {
 			RegionMemoryType regionType;
 		};
 
+		struct FreeInfo {
+			size_t size;
+			HeapMemoryType heapType;
+			RegionMemoryType regionType;
+		};
+
 		struct FindRegionAddressInfo {
 			HeapMemoryType heapType;
 			RegionMemoryType regionType;
