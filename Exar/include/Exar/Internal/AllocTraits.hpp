@@ -8,7 +8,12 @@ namespace Exar::Memory {
 	template <typename AllocationType>
 	struct AllocTraits
 	{
-		static Result alloc(Exar::Memory::PoolArea& pRegion, const V2::AllocationInfo& pInfo, EXAR_HANDLE* pPtr)
+		static Result alloc(AllocationType& pRegion, const V2::AllocationInfo& pInfo, EXAR_HANDLE* pPtr = EXAR_NULL_HANDLE) noexcept
+		{
+			static_assert("Type not supported");
+		}
+
+		static Result free(AllocationType& pRegion, const V2::FreeInfo& pInfo, EXAR_HANDLE* pPtr = EXAR_NULL_HANDLE) noexcept
 		{
 			static_assert("Type not supported");
 		}
@@ -63,6 +68,14 @@ namespace Exar::Memory {
 
 			*pPtr = lBase + lAlignOffset;
 			pRegion.offset += lPaddingWidthSize;
+			return Result::SUCCESS;
+		}
+
+		// reset all region, use only when destroy all region at one time
+		static Result free(LinearArea& pRegion, const V2::FreeInfo& pInfo, EXAR_HANDLE* pPtr = EXAR_NULL_HANDLE) noexcept
+		{
+			pRegion.offset = 0;
+
 			return Result::SUCCESS;
 		}
 	};

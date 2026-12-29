@@ -36,6 +36,7 @@ namespace Exar
 		EXAR_HANDLE findRessource(const FindRessourceInfo& pFindInfo) const noexcept;
 
 		[[discard]] Result alloc(DeviceMemory* pDeviceMemory, const V2::AllocationInfo& pInfo, EXAR_HANDLE* pPtr) noexcept;
+		[[discard]] Result free(DeviceMemory* pDeviceMemory, const V2::AllocationInfo& pInfo, EXAR_HANDLE* pPtr)
 
 	private:
 		std::unique_ptr<DeviceMemory> mVram; // Move on device
