@@ -174,7 +174,7 @@ namespace Exar {
 
 	struct EXA_API CommandPoolCreateInfo
 	{
-		AreaMemoryType type;
+		RegionMemoryType type;
 		QueueFamily family;
 		CommandPoolFlags flags;
 	};
@@ -223,11 +223,11 @@ namespace Exar {
 		Semaphore pPresentDoneSemaphore;
 	};
 
-	struct FindRessourceInfo
+	struct FindRessourceInfo // to remove
 	{
 		RessourceType ressourceType;
 		SearchPageFlag searchPageFlag;
-		AreaMemoryType areaMemoryType;
+		RegionMemoryType areaMemoryType;
 		QueueFamily family;
 		uint32_t pageCount;
 		uint32_t pageStartIndex;
