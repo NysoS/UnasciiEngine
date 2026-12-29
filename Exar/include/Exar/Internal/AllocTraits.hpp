@@ -3,7 +3,7 @@
 
 #include "Exar/Internal/Memory.hpp"
 
-namespace Exar::Allocator {
+namespace Exar::Memory {
 	
 	template <typename AllocationType>
 	struct AllocTraits
@@ -14,9 +14,9 @@ namespace Exar::Allocator {
 		}
 	};
 
-	struct AllocTraits<Exar::Memory::PoolArea>
+	struct AllocTraits<PoolArea>
 	{
-		static Result alloc(Exar::Memory::PoolArea& pRegion, const V2::AllocationInfo& pInfo, EXAR_HANDLE* pPtr)
+		static Result alloc(PoolArea& pRegion, const V2::AllocationInfo& pInfo, EXAR_HANDLE* pPtr = EXAR_NULL_HANDLE) noexcept
 		{
 			if (!pPtr) return Result::NULL_POINTER;
 
@@ -33,11 +33,24 @@ namespace Exar::Allocator {
 			pRegion.cursor++;
 			return Result::SUCCESS;
 		}
+
+		static Result free(PoolArea& pRegion, const V2::FreeInfo& pInfo, EXAR_HANDLE* pPtr = EXAR_NULL_HANDLE) noexcept
+		{
+			if (!pPtr || !*pPtr) return Result::NULL_POINTER;
+			if (pInfo.size > pRegion.stride) return Result::ERROR_INVALID_SIZE;
+			
+			EXAR_HANDLE lOldFreeHead = pRegion.freeHead;
+			pRegion.freeHead = *pPtr;
+			*reinterpret_cast<EXAR_HANDLE*>(pRegion.freeHead) = lOldFreeHead;
+			*pPtr = EXAR_NULL_HANDLE;
+
+			return Result::SUCCESS;
+		}
 	};
 
-	struct AllocTraits<Exar::Memory::LinearArea>
+	struct AllocTraits<LinearArea>
 	{
-		static Result alloc(Exar::Memory::LinearArea& pRegion, const V2::AllocationInfo& pInfo, EXAR_HANDLE* pPtr)
+		static Result alloc(LinearArea& pRegion, const V2::AllocationInfo& pInfo, EXAR_HANDLE* pPtr = EXAR_NULL_HANDLE) noexcept
 		{
 			if (!pPtr) return Result::NULL_POINTER;
 

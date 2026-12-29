@@ -3,6 +3,7 @@
 #include "Exar/IRessource.hpp"
 #include "Exar/Internal/AreaMemory.hpp"
 #include "Exar/Internal/PageMemory.hpp"
+#include "Exar/Internal/AllocTraits.hpp"
 
 Exar::Allocator::Allocator()
 	: mVram(std::make_unique<DeviceMemory>(0))
