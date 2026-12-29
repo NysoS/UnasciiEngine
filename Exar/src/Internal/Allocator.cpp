@@ -175,14 +175,26 @@ Exar::Result Exar::Allocator::alloc(DeviceMemory* pDeviceMemory, const V2::Alloc
 	
 	Memory::RegionPtr lRegion;
 	Result lRegionFinded = pDeviceMemory->findRegion({ .heapType = pInfo.heapType, .regionType = pInfo.regionType }, &lRegion);
-	if (!lRegion) return Result::ERROR_RESSOURCE_TYPE;
+	if (lRegionFinded != Result::SUCCESS) return Result::ERROR_RESSOURCE_TYPE;
 
-	std::visit([&](auto&& lArg){
+	return std::visit([&](auto&& lArg) -> Result {
 		using Type = std::decay_t<decltype(lArg)>;
 
-		// Alloc<Type>(&lArg)
-
+		return Memory::AllocTraits<Type>::alloc(lArg, pInfo, pPtr);
 	}, *lRegion);
+}
 
-	return Result::SUCCESS;
+Exar::Result Exar::Allocator::free(DeviceMemory* pDeviceMemory, const V2::FreeInfo& pInfo, EXAR_HANDLE* pPtr) noexcept
+{
+	if (!pDeviceMemory) return Result::ERROR_INVALID_DEVICE_MEMORY;
+
+	Memory::RegionPtr lRegion;
+	Result lRegionFinded = pDeviceMemory->findRegion({ .heapType = pInfo.heapType, .regionType = pInfo.regionType }, &lRegion);
+	if (lRegionFinded != Result::SUCCESS) return Result::ERROR_RESSOURCE_TYPE;
+
+	return std::visit([&](auto&& lArg) -> Result {
+		using Type = std::decay_t<decltype(lArg)>;
+
+		return Memory::AllocTraits<Type>::free(lArg, pInfo, pPtr);
+	}, *lRegion);
 }
