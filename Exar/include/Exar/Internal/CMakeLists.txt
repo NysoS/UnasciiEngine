@@ -10,6 +10,7 @@ set (HEADERS
     Swapchain.hpp
     InternalApi.hpp
     Queue.hpp
+    AllocTraits.hpp
 )
 
 register_sources(Exar ${HEADERS})

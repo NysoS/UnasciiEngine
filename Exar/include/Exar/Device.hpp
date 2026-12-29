@@ -22,7 +22,7 @@ namespace Exar
 		MemoryRequirement getBufferMemoryRequirements(const IBuffer* pBuffer) noexcept;
 		
 		Result allocateResourceMemory(void** pMemory, const AllocatorCreateInfo& pDesc, const MemoryRequirement& pRequirement) noexcept;
-		bool updateResourceData(Memory& pMemHandle, const MemoryRequirement& pRequirement, std::span<const u8> pData) noexcept;
+		bool updateResourceData(VRam& pMemHandle, const MemoryRequirement& pRequirement, std::span<const u8> pData) noexcept;
 
 		Result getImageMemoryRequirements(MemoryRequirement* pRequirement, const AllocatorCreateInfo& pAlloctorInfo, const ImageCreateInfo& pDesc) noexcept;
 		Result createImage(Image* pImage, const AllocatorCreateInfo& pDesc, const MemoryRequirement& pRequirement) noexcept;

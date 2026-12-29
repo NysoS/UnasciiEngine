@@ -6,6 +6,7 @@ set(SOURCES
     Swapchain_del.cpp
     InternalApi.cpp
     Queue.cpp
+    Memory.cpp
 )
 
 register_sources(Exar ${SOURCES})
